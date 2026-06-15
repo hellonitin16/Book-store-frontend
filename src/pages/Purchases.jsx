@@ -48,7 +48,24 @@ export default function Purchases() {
 
             {/* Purchases List */}
             {loading ? (
-                <div style={styles.centerBox}><p>Loading your receipts...</p></div>
+                <div style={styles.card}>
+                    {[1, 2, 3, 4].map((i) => (
+                        <div key={i} style={{ ...styles.row, ...(i === 4 ? { borderBottom: 'none' } : {}) }}>
+                            <div style={styles.rowLeft}>
+                                <div className="skeleton" style={{ width: '42px', height: '42px', borderRadius: '10px', flexShrink: 0 }}></div>
+                                <div>
+                                    <div className="skeleton" style={{ width: '150px', height: '14px', marginBottom: '6px', display: 'block' }}></div>
+                                    <div className="skeleton" style={{ width: '220px', height: '12px', marginBottom: '6px', display: 'block' }}></div>
+                                    <div className="skeleton" style={{ width: '100px', height: '10px', display: 'block' }}></div>
+                                </div>
+                            </div>
+                            <div style={styles.rowRight}>
+                                <div className="skeleton" style={{ width: '60px', height: '18px', marginBottom: '6px', display: 'block' }}></div>
+                                <div className="skeleton" style={{ width: '45px', height: '10px', display: 'block' }}></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             ) : purchases.length === 0 ? (
                 <div style={styles.centerBox}>
                     <ShoppingCart size={40} style={{ color: '#94a3b8', marginBottom: '8px' }} />

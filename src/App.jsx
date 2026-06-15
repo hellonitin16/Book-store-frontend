@@ -3,6 +3,8 @@ import Navbar from './components/Navbar';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Books from './pages/Books';
+import BookDetails from './pages/BookDetails';
+import BookForm from './pages/BookForm';
 import Authors from './pages/Authors';
 import Purchases from './pages/Purchases';
 import Cart from './pages/Cart';
@@ -48,6 +50,9 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/books" element={<PrivateRoute><Layout><Books /></Layout></PrivateRoute>} />
+        <Route path="/books/new" element={<PrivateRoute allowedRoles={['author']}><Layout><BookForm /></Layout></PrivateRoute>} />
+        <Route path="/books/:id" element={<PrivateRoute><Layout><BookDetails /></Layout></PrivateRoute>} />
+        <Route path="/books/:id/edit" element={<PrivateRoute allowedRoles={['author']}><Layout><BookForm /></Layout></PrivateRoute>} />
         <Route path="/authors" element={<PrivateRoute allowedRoles={['user']}><Layout><Authors /></Layout></PrivateRoute>} />
         <Route path="/purchases" element={<PrivateRoute allowedRoles={['user']}><Layout><Purchases /></Layout></PrivateRoute>} />
         <Route path="/cart" element={<PrivateRoute allowedRoles={['user']}><Layout><Cart /></Layout></PrivateRoute>} />

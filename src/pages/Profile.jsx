@@ -109,7 +109,24 @@ export default function Profile() {
                     <h3 style={styles.panelTitle}>Platform Statistics</h3>
                     
                     {loading ? (
-                        <p style={styles.loadingText}>Fetching database stats...</p>
+                        <div style={styles.statsGrid}>
+                            <div style={styles.statBox}>
+                                <div className="skeleton" style={{ width: '24px', height: '24px', marginBottom: '8px', display: 'block' }}></div>
+                                <div className="skeleton" style={{ width: '120px', height: '12px', marginBottom: '8px', display: 'block' }}></div>
+                                <div className="skeleton" style={{ width: '60px', height: '24px', display: 'block' }}></div>
+                            </div>
+                            <div style={styles.statBox}>
+                                <div className="skeleton" style={{ width: '24px', height: '24px', marginBottom: '8px', display: 'block' }}></div>
+                                <div className="skeleton" style={{ width: '100px', height: '12px', marginBottom: '8px', display: 'block' }}></div>
+                                <div className="skeleton" style={{ width: '80px', height: '24px', display: 'block' }}></div>
+                            </div>
+                            <div style={{ ...styles.actionBox, gridColumn: 'span 2', cursor: 'default' }}>
+                                <div style={{ width: '100%' }}>
+                                    <div className="skeleton" style={{ width: '160px', height: '14px', marginBottom: '6px', display: 'block' }}></div>
+                                    <div className="skeleton" style={{ width: '90%', height: '12px', display: 'block' }}></div>
+                                </div>
+                            </div>
+                        </div>
                     ) : (
                         <div style={styles.statsGrid}>
                             {user.role === 'user' ? (

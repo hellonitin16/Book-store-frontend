@@ -41,7 +41,17 @@ export default function Authors() {
             )}
 
             {loading ? (
-                <div style={styles.centerBox}><p>Loading registered authors...</p></div>
+                <div style={styles.grid}>
+                    {[1, 2, 3, 4, 5, 6].map(i => (
+                        <div key={i} style={styles.card}>
+                            <div className="skeleton" style={{ width: '46px', height: '46px', borderRadius: '50%', flexShrink: 0 }}></div>
+                            <div style={styles.cardDetails}>
+                                <div className="skeleton" style={{ width: '120px', height: '14px', marginBottom: '8px', display: 'block' }}></div>
+                                <div className="skeleton" style={{ width: '90px', height: '12px', display: 'block' }}></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             ) : authors.length === 0 ? (
                 <div style={styles.centerBox}>
                     <Users size={40} style={{ color: '#94a3b8', marginBottom: '8px' }} />
